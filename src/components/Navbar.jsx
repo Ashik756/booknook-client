@@ -3,7 +3,8 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useTheme } from "next-themes";
-import { FiMenu, FiX, FiMoon, FiSun } from "react-icons/fi";
+import { FiMenu, FiX, FiMoon, FiSun, FiChevronDown } from "react-icons/fi";
+import Image from "next/image";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -42,7 +43,8 @@ export default function Navbar() {
           {user ? (
             <details className="relative">
               <summary className="cursor-pointer list-none">
-                <img src={user.image} alt={user.name} className="h-9 w-9 rounded-full object-cover" />
+
+                <Image width={60} src={user.image} alt={user.name} className="h-9 w-9 rounded-full object-cover" />
               </summary>
               <div className="absolute right-0 z-10 mt-2 flex w-44 flex-col gap-2 rounded-lg bg-surface p-3 shadow-lg">
                 <p className="font-semibold">{user.name}</p>
