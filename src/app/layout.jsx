@@ -1,5 +1,6 @@
+import { Suspense } from "react";
 import { Figtree, Literata } from "next/font/google";
-import { Toaster } from "react-hot-toast";
+import { ThemeProvider } from "next-themes";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import "./globals.css";
@@ -12,11 +13,14 @@ export const metadata = { title: "BookNook | Home" };
 export default function RootLayout({ children }) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={`${figtree.variable} ${literata.variable} flex min-h-screen flex-col bg-base-200 font-sans`}>
-        <Navbar />
-        <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-6">{children}</main>
-        <Footer />
-        <Toaster />
+      <body className={`${figtree.variable} ${literata.variable} flex min-h-screen flex-col font-sans`}>
+        <ThemeProvider attribute="class" defaultTheme="light">
+          <Suspense fallback={<div className="h-16 bg-surface" />}>
+            <Navbar />
+          </Suspense>
+          <main className="mx-auto w-full max-w-6xl flex-1 px-4 py-8">{children}</main>
+          <Footer />
+        </ThemeProvider>
       </body>
     </html>
   );

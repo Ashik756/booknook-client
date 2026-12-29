@@ -1,12 +1,16 @@
 "use client";
 
-import { useEffect } from "react";
+import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { BookOpen, Menu, Moon } from "lucide-react";
+import { useTheme } from "next-themes";
+import { FiMenu, FiX, FiMoon, FiSun } from "react-icons/fi";
+import Logo from "./Logo";
 
 export default function Navbar() {
+  const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const { resolvedTheme, setTheme } = useTheme();
   const user = null; // BetterAuth ধাপে আসল user বসবে
 
   const links = [
@@ -21,76 +25,53 @@ export default function Navbar() {
       : []),
   ];
 
-  useEffect(() => {
-    const saved = localStorage.getItem("theme");
-    if (saved) document.documentElement.dataset.theme = saved;
-  }, []);
-
-  const toggleTheme = () => {
-    const root = document.documentElement;
-    const next = root.dataset.theme === "booknookdark" ? "booknook" : "booknookdark";
-    root.dataset.theme = next;
-    localStorage.setItem("theme", next);
-  };
-
-  const items = links.map((link) => (
-    <li key={link.href}>
-      <Link
-        href={link.href}
-        className={pathname === link.href ? "border-b-2 border-primary font-semibold" : ""}
-      >
-        {link.label}
-      </Link>
-    </li>
+  const navLinks = links.map(({ href, label }) => (
+    <Link
+      key={href}
+      href={href}
+      onClick={() => setOpen(false)}
+      className={`w-fit border-b-2 pb-1 text-sm ${
+        pathname === href ? "border-marigold font-semibold" : "border-transparent"
+      }`}
+    >
+      {label}
+    </Link>
   ));
 
   return (
-    <header className="border-b border-base-300 bg-base-100">
-      <nav className="navbar mx-auto max-w-6xl px-4">
-        <div className="navbar-start">
-          <div className="dropdown lg:hidden">
-            <div tabIndex={0} role="button" aria-label="Menu" className="btn btn-ghost btn-square">
-              <Menu size={20} />
-            </div>
-            <ul tabIndex={0} className="dropdown-content menu z-20 w-48 rounded-box bg-base-100 p-2 shadow">
-              {items}
-            </ul>
-          </div>
-          <Link href="/" className="flex items-center gap-2 font-heading text-xl font-bold">
-            <BookOpen className="text-primary" /> BookNook
-          </Link>
-        </div>
+    <header className="border-b border-line bg-surface">
+      <nav className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-4">
+        <Logo />
+        <div className="hidden gap-6 md:flex">{navLinks}</div>
 
-        <div className="navbar-center hidden lg:flex">
-          <ul className="menu menu-horizontal gap-2">{items}</ul>
-        </div>
-
-        <div className="navbar-end gap-2">
-          <button onClick={toggleTheme} aria-label="Change theme" className="btn btn-ghost btn-square btn-sm">
-            <Moon size={18} />
+        <div className="flex items-center gap-2">
+          <button
+            aria-label="Toggle theme"
+            onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
+            className="grid h-9 w-9 place-items-center border border-line"
+          >
+            <FiMoon className="dark:hidden" />
+            <FiSun className="hidden dark:block" />
           </button>
-
-          {user ? (
-            <div className="dropdown dropdown-end">
-              <div tabIndex={0} role="button" className="avatar">
-                <div className="w-9 rounded-full">
-                  <img src={user.image} alt={user.name} />
-                </div>
-              </div>
-              <ul tabIndex={0} className="dropdown-content menu z-20 w-48 rounded-box bg-base-100 p-2 shadow">
-                <li className="menu-title">{user.name}</li>
-                <li><Link href="/profile">My Profile</Link></li>
-                <li><button>Logout</button></li>
-              </ul>
-            </div>
-          ) : (
-            <>
-              <Link href="/login" className="btn btn-outline btn-secondary btn-sm">Login</Link>
-              <Link href="/register" className="btn btn-primary btn-sm">Register</Link>
-            </>
-          )}
+          <Link href="/login" className="hidden border border-ink px-4 py-1.5 text-sm font-semibold sm:block">
+            Login
+          </Link>
+          <Link href="/register" className="hidden bg-marigold px-4 py-2 text-sm font-semibold text-navy sm:block">
+            Register
+          </Link>
+          <button className="p-2 md:hidden" aria-label="Menu" onClick={() => setOpen(!open)}>
+            {open ? <FiX /> : <FiMenu />}
+          </button>
         </div>
       </nav>
+
+      {open && (
+        <div className="flex flex-col gap-3 px-4 pb-4 md:hidden">
+          {navLinks}
+          <Link href="/login" onClick={() => setOpen(false)} className="text-sm sm:hidden">Login</Link>
+          <Link href="/register" onClick={() => setOpen(false)} className="text-sm sm:hidden">Register</Link>
+        </div>
+      )}
     </header>
   );
 }

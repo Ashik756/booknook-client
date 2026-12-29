@@ -1,42 +1,51 @@
 @import "tailwindcss";
-@plugin "daisyui";
-
-@plugin "daisyui/theme" {
-  name: "booknook";
-  default: true;
-  color-scheme: light;
-  --color-base-100: #ffffff;
-  --color-base-200: #f6f7f9;
-  --color-base-300: #e3e6ec;
-  --color-base-content: #1f2a55;
-  --color-primary: #f2b632;
-  --color-primary-content: #1f2a55;
-  --color-secondary: #1f2a55;
-  --color-secondary-content: #ffffff;
-  --color-success: #2f7d5c;
-  --color-error: #c4453c;
-  --radius-field: 0.25rem;
-  --radius-box: 0.75rem;
+@plugin "daisyui" {
+  themes: false;
 }
+@custom-variant dark (&:where(.dark, .dark *));
 
-@plugin "daisyui/theme" {
-  name: "booknookdark";
-  color-scheme: dark;
-  --color-base-100: #1e2647;
-  --color-base-200: #141a33;
-  --color-base-300: #333d66;
-  --color-base-content: #eef0f8;
-  --color-primary: #f2b632;
-  --color-primary-content: #1f2a55;
-  --color-secondary: #eef0f8;
-  --color-secondary-content: #1f2a55;
-  --color-success: #4caf85;
-  --color-error: #e0625a;
-  --radius-field: 0.25rem;
-  --radius-box: 0.75rem;
+:root {
+  --paper: #f6f7f9;
+  --surface: #ffffff;
+  --ink: #1f2a55;
+  --muted: #444749;
+  --line: #e1e2e4;
+  --cream: #fdf8ec;
+}
+.dark {
+  --paper: #141a33;
+  --surface: #1e2647;
+  --ink: #eef0f8;
+  --muted: #c5c9da;
+  --line: #343d66;
+  --cream: #252d52;
 }
 
 @theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-cream: var(--cream);
+  --color-navy: #1f2a55;
+  --color-marigold: #f2b632;
+  --color-stamp: #c4453c;
   --font-sans: var(--font-figtree);
   --font-heading: var(--font-literata);
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.swiper-pagination {
+  text-align: left;
+  padding-left: 2rem;
+}
+.swiper-pagination-bullet-active {
+  width: 24px;
+  border-radius: 999px;
+  background: var(--ink);
 }

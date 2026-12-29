@@ -1,14 +1,12 @@
 "use client";
 
-import { useEffect, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Autoplay, EffectFade, A11y } from "swiper/modules";
-import { FiArrowRight, FiChevronLeft, FiChevronRight } from "react-icons/fi";
+import { Autoplay } from "swiper/modules";
 
 import "swiper/css";
-import "swiper/css/effect-fade";
+import "swiper/css/pagination";
 
 const SLIDES = [
   {
@@ -46,141 +44,34 @@ const SLIDES = [
   },
 ];
 
-export default function HeroBanner() {
-  const [swiperInstance, setSwiperInstance] = useState(null);
-  const [activeIndex, setActiveIndex] = useState(0);
-  const [mounted, setMounted] = useState(false);
-
-  useEffect(() => {
-    setMounted(true);
-  }, []);
-
-  const currentSlide = SLIDES[activeIndex] || SLIDES[0];
-
-  const goToSlide = (index) => {
-    if (!swiperInstance) return;
-    swiperInstance.slideToLoop(index);
-  };
-
+export default function HeroSlider() {
   return (
-    <section className="w-full rounded-3xl bg-[#FAF6EC] px-5 py-7 sm:px-8 sm:py-10 lg:px-12 lg:py-12">
-      <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
-        <div className="space-y-5 lg:col-span-6">
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="inline-block -rotate-2 rounded-sm border-[1.5px] border-[#C83E37] bg-[#FFF8F6] px-2.5 py-0.5 text-[11px] font-bold tracking-wider text-[#C83E37]">
-              {currentSlide.stamp}
-            </span>
-            <span className="text-sm font-medium text-[#5A554C]">
-              {currentSlide.library}
-            </span>
-          </div>
-
-          <h1 className="font-serif text-3xl font-bold leading-[1.12] tracking-tight text-[#162238] sm:text-4xl lg:text-[48px]">
-            {currentSlide.title}
-          </h1>
-
-          <p className="max-w-xl text-sm leading-relaxed text-[#4E4A42] sm:text-base">
-            {currentSlide.description}
-          </p>
-
-          <div className="flex flex-wrap items-center gap-5 pt-2">
-            <Link
-              href="/books"
-              className="inline-flex items-center gap-2 rounded-md bg-[#F2B729] px-6 py-3 text-sm font-semibold text-[#162238] transition hover:bg-[#E2A81D] active:scale-[0.99]"
-            >
-              Browse Books
-              <FiArrowRight className="h-4 w-4" />
-            </Link>
-
-            <div className="flex items-center gap-2" role="tablist" aria-label="Banner slides">
-              {SLIDES.map((slide, idx) => {
-                const isActive = idx === activeIndex;
-                return (
-                  <button
-                    key={slide.id}
-                    type="button"
-                    role="tab"
-                    aria-selected={isActive}
-                    aria-label={`Go to slide ${idx + 1}`}
-                    onClick={() => goToSlide(idx)}
-                    className={`h-2.5 rounded-full transition-all duration-300 ${
-                      isActive
-                        ? "w-6 bg-[#162238]"
-                        : "w-2.5 bg-[#C5C0B6] hover:bg-[#9C968B]"
-                    }`}
-                  />
-                );
-              })}
+    <Swiper
+      modules={[Autoplay, Pagination]}
+      autoplay={{ delay: 5000 }}
+      pagination={{ clickable: true }}
+      loop
+      className="rounded-2xl border border-line bg-[#fdf8ec] dark:bg-surface"
+    >
+      {slides.map((slide) => (
+        <SwiperSlide key={slide.title}>
+          <div className="grid items-center gap-8 p-5 pb-12 md:p-8 md:pb-12 lg:grid-cols-12">
+            <div className="flex flex-col items-start gap-4 lg:col-span-7">
+              <span className="-rotate-2 rounded border-2 border-stamp px-2.5 py-1.5 text-xs font-semibold text-stamp">
+                DUE: 7 DAYS
+              </span>
+              <h2 className="font-heading text-3xl font-semibold md:text-[40px] md:leading-[48px]">{slide.title}</h2>
+              <p className="text-muted">{slide.text}</p>
+              <Link href="/books" className="bg-marigold px-6 py-3 text-[15px] font-semibold text-navy">
+                Browse Books
+              </Link>
+            </div>
+            <div className="relative aspect-[4/3] overflow-hidden rounded-xl lg:col-span-5">
+              <Image src={banner} alt="Library books with a due-date slip" fill sizes="(min-width: 1024px) 460px, 100vw" className="object-cover" />
             </div>
           </div>
-        </div>
-
-        <div className="relative lg:col-span-6">
-          {mounted ? (
-            <Swiper
-              modules={[Autoplay, EffectFade, A11y]}
-              effect="fade"
-              fadeEffect={{ crossFade: true }}
-              slidesPerView={1}
-              loop={true}
-              speed={650}
-              autoplay={{
-                delay: 4500,
-                disableOnInteraction: false,
-                pauseOnMouseEnter: true,
-              }}
-              onSwiper={setSwiperInstance}
-              onSlideChange={(swiper) => setActiveIndex(swiper.realIndex)}
-              className="overflow-hidden rounded-2xl shadow-sm"
-            >
-              {SLIDES.map((slide, index) => (
-                <SwiperSlide key={slide.id}>
-                  <div className="relative aspect-16/10 w-full overflow-hidden bg-[#EAE3D2]">
-                    <Image
-                      src={slide.image}
-                      alt={slide.alt}
-                      fill
-                      priority={index === 0}
-                      sizes="(max-width: 1023px) 100vw, 50vw"
-                      className="object-cover object-center"
-                    />
-                  </div>
-                </SwiperSlide>
-              ))}
-            </Swiper>
-          ) : (
-            <div className="relative aspect-16/10 w-full overflow-hidden rounded-2xl bg-[#EAE3D2]">
-              <Image
-                src={SLIDES[0].image}
-                alt={SLIDES[0].alt}
-                fill
-                priority
-                sizes="(max-width: 1023px) 100vw, 50vw"
-                className="object-cover object-center"
-              />
-            </div>
-          )}
-
-          <div className="mt-3 flex justify-end gap-2 lg:mt-0">
-            <button
-              type="button"
-              onClick={() => swiperInstance?.slidePrev()}
-              aria-label="Previous slide"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DDD5C5] bg-white text-[#162238] transition hover:bg-[#F3EDE0] lg:absolute lg:bottom-3.5 lg:right-14 lg:z-10 lg:bg-white/90 lg:backdrop-blur-xs"
-            >
-              <FiChevronLeft className="h-4 w-4" />
-            </button>
-            <button
-              type="button"
-              onClick={() => swiperInstance?.slideNext()}
-              aria-label="Next slide"
-              className="flex h-9 w-9 items-center justify-center rounded-full border border-[#DDD5C5] bg-white text-[#162238] transition hover:bg-[#F3EDE0] lg:absolute lg:bottom-3.5 lg:right-3.5 lg:z-10 lg:bg-white/90 lg:backdrop-blur-xs"
-            >
-              <FiChevronRight className="h-4 w-4" />
-            </button>
-          </div>
-        </div>
-      </div>
-    </section>
+        </SwiperSlide>
+      ))}
+    </Swiper>
   );
 }

@@ -1,25 +1,38 @@
-import { BookOpen } from "lucide-react";
+import { FaFacebookF, FaXTwitter } from "react-icons/fa6";
+import Logo from "./Logo";
+
+const socials = [
+  { label: "X", href: "https://x.com", Icon: FaXTwitter },
+  { label: "Facebook", href: "https://facebook.com", Icon: FaFacebookF },
+];
 
 export default function Footer() {
   return (
-    <footer className="border-t border-base-300 bg-base-100">
-      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-6 sm:flex-row sm:justify-between">
-        <div>
-          <p className="flex items-center gap-2 font-heading text-lg font-bold">
-            <BookOpen className="text-primary" /> BookNook
-          </p>
-          <p className="text-sm">A friendly neighbourhood library for sharing books close to home.</p>
-        </div>
-        <div className="text-sm">
-          <p>hello@booknook.local</p>
-          <p>42 Maple Lane, Brookside</p>
-          <div className="mt-2 flex gap-4">
-            <a href="https://x.com" target="_blank" rel="noreferrer" aria-label="X">𝕏</a>
-            <a href="https://facebook.com" target="_blank" rel="noreferrer">Facebook</a>
+    <footer className="border-t border-line bg-surface text-[13px] text-muted">
+      <div className="mx-auto max-w-6xl px-4 py-8">
+        <div className="flex flex-col gap-6 border-b border-line pb-6 md:flex-row md:items-center md:justify-between">
+          <div className="space-y-1">
+            <Logo />
+            <p>A friendly neighbourhood library for sharing books close to home.</p>
+          </div>
+          <div className="flex flex-wrap items-center gap-6">
+            <address className="not-italic">
+              hello@booknook.local
+              <br />
+              42 Maple Lane, Brookside
+            </address>
+            <div className="flex gap-2">
+              {socials.map(({ label, href, Icon }) => (
+                <a key={label} href={href} aria-label={label} target="_blank" rel="noreferrer"
+                  className="grid h-10 w-10 place-items-center border border-line text-ink">
+                  <Icon />
+                </a>
+              ))}
+            </div>
           </div>
         </div>
+        <p className="pt-4">© 2026 BookNook Neighbourhood Library. All rights reserved.</p>
       </div>
-      <p className="pb-4 text-center text-xs">© 2026 BookNook. All rights reserved.</p>
     </footer>
   );
 }
