@@ -1,8 +1,15 @@
-// server-এ data পাঠানোর একটাই জায়গা (JWT পরে এখানে যোগ হবে)
+import { authClient } from "./auth-client";
+
 export async function api(path, method, body) {
+  const headers = { "Content-Type": "application/json" };
+  if (method !== "GET" || path.startsWith("/borrows")) {
+    const { data } = await authClient.token();
+    if (data?.token) headers.authorization = `Bearer ${data.token}`;
+  }
+
   const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}${path}`, {
     method,
-    headers: { "Content-Type": "application/json" },
+    headers,
     body: body ? JSON.stringify(body) : undefined,
   });
   const data = await res.json();
