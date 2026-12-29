@@ -10,6 +10,7 @@ export async function api(path, method, body) {
   return data;
 }
 
+
 export async function uploadImage(file) {
   const form = new FormData();
   form.append("image", file);
