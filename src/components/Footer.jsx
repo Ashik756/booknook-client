@@ -1,28 +1,25 @@
-import { FaXTwitter } from "react-icons/fa6";
+import { BookOpen } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-line bg-surface text-[13px] text-muted">
-      <div className="mx-auto max-w-7xl px-6 py-8">
-        <div className="flex flex-col gap-6 border-b border-line pb-6 md:flex-row md:items-center md:justify-between">
-          <div>
-            <p className="flex items-center gap-2 font-heading text-lg font-semibold text-ink">
-              BookNook
-            </p>
-            <p className="mt-1">A friendly neighbourhood library for sharing books close to home.</p>
-          </div>
-          <div className="flex items-center gap-6">
-            <address className="not-italic">
-              hello@booknook.local<br />42 Maple Lane, Brookside
-            </address>
-            <a href="https://x.com" aria-label="BookNook on X"
-              className="grid h-10 w-10 place-items-center border border-line text-base text-ink">
-              <FaXTwitter />
-            </a>
+    <footer className="border-t border-base-300 bg-base-100">
+      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-4 py-6 sm:flex-row sm:justify-between">
+        <div>
+          <p className="flex items-center gap-2 font-heading text-lg font-bold">
+            <BookOpen className="text-primary" /> BookNook
+          </p>
+          <p className="text-sm">A friendly neighbourhood library for sharing books close to home.</p>
+        </div>
+        <div className="text-sm">
+          <p>hello@booknook.local</p>
+          <p>42 Maple Lane, Brookside</p>
+          <div className="mt-2 flex gap-4">
+            <a href="https://x.com" target="_blank" rel="noreferrer" aria-label="X">𝕏</a>
+            <a href="https://facebook.com" target="_blank" rel="noreferrer">Facebook</a>
           </div>
         </div>
-        <p className="pt-4">© 2026 BookNook Neighbourhood Library. All rights reserved.</p>
       </div>
+      <p className="pb-4 text-center text-xs">© 2026 BookNook. All rights reserved.</p>
     </footer>
   );
 }

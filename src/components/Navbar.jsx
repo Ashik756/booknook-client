@@ -1,70 +1,96 @@
 "use client";
-import { useState } from "react";
+
+import { useEffect } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { useTheme } from "next-themes";
-import { FiMenu, FiX, FiMoon, FiSun, FiChevronDown } from "react-icons/fi";
-import Image from "next/image";
+import { BookOpen, Menu, Moon } from "lucide-react";
 
 export default function Navbar() {
-  const [open, setOpen] = useState(false);
   const pathname = usePathname();
-  const { resolvedTheme, setTheme } = useTheme();
-  const user = null; // BetterAuth part-e real user boshbe
+  const user = null; // BetterAuth ধাপে আসল user বসবে
 
   const links = [
-    ["/", "Home"],
-    ["/books", "All Books"],
+    { href: "/", label: "Home" },
+    { href: "/books", label: "All Books" },
     ...(user
-      ? [["/add-book", "Add Book"], ["/my-books", "My Books"], ["/my-borrows", "My Borrows"]]
+      ? [
+          { href: "/add-book", label: "Add Book" },
+          { href: "/my-books", label: "My Books" },
+          { href: "/my-borrows", label: "My Borrows" },
+        ]
       : []),
   ];
 
-  const navLinks = links.map(([href, label]) => (
-    <Link key={href} href={href} onClick={() => setOpen(false)}
-      className={pathname === href ? "font-semibold underline decoration-marigold decoration-2 underline-offset-8" : ""}>
-      {label}
-    </Link>
+  useEffect(() => {
+    const saved = localStorage.getItem("theme");
+    if (saved) document.documentElement.dataset.theme = saved;
+  }, []);
+
+  const toggleTheme = () => {
+    const root = document.documentElement;
+    const next = root.dataset.theme === "booknookdark" ? "booknook" : "booknookdark";
+    root.dataset.theme = next;
+    localStorage.setItem("theme", next);
+  };
+
+  const items = links.map((link) => (
+    <li key={link.href}>
+      <Link
+        href={link.href}
+        className={pathname === link.href ? "border-b-2 border-primary font-semibold" : ""}
+      >
+        {link.label}
+      </Link>
+    </li>
   ));
 
   return (
-    <header className="bg-surface shadow-sm">
-      <nav className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3">
-        <Link href="/" className="font-heading text-xl font-bold">BookNook</Link>
-        <div className="hidden gap-6 md:flex">{navLinks}</div>
+    <header className="border-b border-base-300 bg-base-100">
+      <nav className="navbar mx-auto max-w-6xl px-4">
+        <div className="navbar-start">
+          <div className="dropdown lg:hidden">
+            <div tabIndex={0} role="button" aria-label="Menu" className="btn btn-ghost btn-square">
+              <Menu size={20} />
+            </div>
+            <ul tabIndex={0} className="dropdown-content menu z-20 w-48 rounded-box bg-base-100 p-2 shadow">
+              {items}
+            </ul>
+          </div>
+          <Link href="/" className="flex items-center gap-2 font-heading text-xl font-bold">
+            <BookOpen className="text-primary" /> BookNook
+          </Link>
+        </div>
 
-        <div className="flex items-center gap-3">
-          <button aria-label="Toggle theme"
-            onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}>
-            <FiMoon className="dark:hidden" />
-            <FiSun className="hidden dark:block" />
+        <div className="navbar-center hidden lg:flex">
+          <ul className="menu menu-horizontal gap-2">{items}</ul>
+        </div>
+
+        <div className="navbar-end gap-2">
+          <button onClick={toggleTheme} aria-label="Change theme" className="btn btn-ghost btn-square btn-sm">
+            <Moon size={18} />
           </button>
 
           {user ? (
-            <details className="relative">
-              <summary className="cursor-pointer list-none">
-
-                <Image width={60} src={user.image} alt={user.name} className="h-9 w-9 rounded-full object-cover" />
-              </summary>
-              <div className="absolute right-0 z-10 mt-2 flex w-44 flex-col gap-2 rounded-lg bg-surface p-3 shadow-lg">
-                <p className="font-semibold">{user.name}</p>
-                <Link href="/profile">My Profile</Link>
-                <button className="text-left text-stamp">Logout</button>
+            <div className="dropdown dropdown-end">
+              <div tabIndex={0} role="button" className="avatar">
+                <div className="w-9 rounded-full">
+                  <img src={user.image} alt={user.name} />
+                </div>
               </div>
-            </details>
+              <ul tabIndex={0} className="dropdown-content menu z-20 w-48 rounded-box bg-base-100 p-2 shadow">
+                <li className="menu-title">{user.name}</li>
+                <li><Link href="/profile">My Profile</Link></li>
+                <li><button>Logout</button></li>
+              </ul>
+            </div>
           ) : (
             <>
-              <Link href="/login" className="rounded-lg border border-ink px-3 py-1.5">Login</Link>
-              <Link href="/register" className="rounded-lg bg-marigold px-3 py-1.5 text-navy">Register</Link>
+              <Link href="/login" className="btn btn-outline btn-secondary btn-sm">Login</Link>
+              <Link href="/register" className="btn btn-primary btn-sm">Register</Link>
             </>
           )}
-
-          <button className="md:hidden" aria-label="Menu" onClick={() => setOpen(!open)}>
-            {open ? <FiX /> : <FiMenu />}
-          </button>
         </div>
       </nav>
-      {open && <div className="flex flex-col gap-3 px-4 pb-4 md:hidden">{navLinks}</div>}
     </header>
   );
 }
