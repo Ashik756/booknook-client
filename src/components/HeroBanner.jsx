@@ -66,7 +66,7 @@ export default function HeroSlider() {
                 Browse Books
               </Link>
             </div>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-xl lg:col-span-5">
+            <div className="relative aspect-4/3 overflow-hidden rounded-xl lg:col-span-5">
               <Image src={banner} alt="Library books with a due-date slip" fill sizes="(min-width: 1024px) 460px, 100vw" className="object-cover" />
             </div>
           </div>

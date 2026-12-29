@@ -2,16 +2,27 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
+import toast from "react-hot-toast";
 import { FiMenu, FiX, FiMoon, FiSun } from "react-icons/fi";
+import { authClient } from "@/lib/auth-client";
 import Logo from "./Logo";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
   const pathname = usePathname();
+  const router = useRouter();
   const { resolvedTheme, setTheme } = useTheme();
-  const user = null; // BetterAuth ধাপে আসল user বসবে
+  const { data: session, isPending } = authClient.useSession();
+  const user = session?.user;
+
+  const handleLogout = async () => {
+    const { error } = await authClient.signOut();
+    if (error) return toast.error(error.message);
+    toast.success("Logged out");
+    router.push("/");
+  };
 
   const links = [
     { href: "/", label: "Home" },
@@ -53,12 +64,29 @@ export default function Navbar() {
             <FiMoon className="dark:hidden" />
             <FiSun className="hidden dark:block" />
           </button>
-          <Link href="/login" className="hidden border border-ink px-4 py-1.5 text-sm font-semibold sm:block">
-            Login
-          </Link>
-          <Link href="/register" className="hidden bg-marigold px-4 py-2 text-sm font-semibold text-navy sm:block">
-            Register
-          </Link>
+          {user ? (
+            <details className="relative">
+              <summary className="grid h-9 w-9 cursor-pointer list-none place-items-center overflow-hidden rounded-full bg-marigold font-semibold text-navy">
+                {user.image ? <img src={user.image} alt={user.name} className="h-full w-full object-cover" /> : user.name[0]}
+              </summary>
+              <div className="absolute right-0 z-20 mt-2 flex w-48 flex-col gap-2 border border-line bg-surface p-3 text-sm shadow-lg">
+                <p className="font-semibold">{user.name}</p>
+                <Link href="/profile">My Profile</Link>
+                <button onClick={handleLogout} className="text-left text-stamp">Logout</button>
+              </div>
+            </details>
+          ) : (
+            !isPending && (
+              <>
+                <Link href="/login" className="hidden border border-ink px-4 py-1.5 text-sm font-semibold sm:block">
+                  Login
+                </Link>
+                <Link href="/register" className="hidden bg-marigold px-4 py-2 text-sm font-semibold text-navy sm:block">
+                  Register
+                </Link>
+              </>
+            )
+          )}
           <button className="p-2 md:hidden" aria-label="Menu" onClick={() => setOpen(!open)}>
             {open ? <FiX /> : <FiMenu />}
           </button>
@@ -68,8 +96,12 @@ export default function Navbar() {
       {open && (
         <div className="flex flex-col gap-3 px-4 pb-4 md:hidden">
           {navLinks}
-          <Link href="/login" onClick={() => setOpen(false)} className="text-sm sm:hidden">Login</Link>
-          <Link href="/register" onClick={() => setOpen(false)} className="text-sm sm:hidden">Register</Link>
+          {!user && (
+            <>
+              <Link href="/login" onClick={() => setOpen(false)} className="text-sm sm:hidden">Login</Link>
+              <Link href="/register" onClick={() => setOpen(false)} className="text-sm sm:hidden">Register</Link>
+            </>
+          )}
         </div>
       )}
     </header>
