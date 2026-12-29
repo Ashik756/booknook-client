@@ -1,7 +1,7 @@
 "use client";
 
 import { authClient } from "@/lib/auth-client";
-import Image from "next/image";
+import Avatar from "./Avatar";
 
 export default function Profile() {
   const { data: session, isPending } = authClient.useSession();
@@ -12,9 +12,9 @@ export default function Profile() {
 
   return (
     <div className="mx-auto max-w-sm rounded-xl border border-line bg-surface p-8 text-center">
-      {user.image && (
-        <Image width={150} height={150} src={user.image} alt={user.name} className="mx-auto mb-4 h-24 w-24 rounded-full object-cover" />
-      )}
+      <div className="mx-auto mb-4 h-24 w-24 overflow-hidden rounded-full text-3xl">
+        <Avatar user={user} />
+      </div>
       <h1 className="font-heading text-2xl font-semibold">{user.name}</h1>
       <p className="text-muted">{user.email}</p>
     </div>
