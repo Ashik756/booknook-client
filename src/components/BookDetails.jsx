@@ -5,6 +5,7 @@ import { useParams, useRouter } from "next/navigation";
 import toast from "react-hot-toast";
 import { authClient } from "@/lib/auth-client";
 import { api } from "@/lib/api";
+import Image from "next/image";
 
 export default function BookDetails() {
     const { id } = useParams();
@@ -48,7 +49,7 @@ export default function BookDetails() {
 
     return (
         <div className="grid gap-8 rounded-xl border border-line bg-surface p-6 md:grid-cols-[280px_1fr]">
-            <img src={book.image} alt={book.title} className="aspect-[3/4] w-full object-cover" />
+            <Image width={400} height={600} src={book.image} alt={book.title} className="aspect-3/4 w-full object-cover" />
             <div className="space-y-3">
                 <p className="text-xs font-semibold">{book.category} · {available ? `${book.availableCopies} copies available` : "No copies left"}</p>
                 <h1 className="font-heading text-3xl font-semibold">{book.title}</h1>

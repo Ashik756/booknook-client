@@ -13,7 +13,7 @@ export default function AuthForm({ mode }) {
   const isRegister = mode === "register";
   const router = useRouter();
   const redirect = useSearchParams().get("redirect");
-  // শুধু নিজের site-এর path নেওয়া হবে
+  
   const target = redirect && /^\/(?![\/\\])/.test(redirect) ? redirect : "/";
   const [error, setError] = useState("");
 

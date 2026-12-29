@@ -5,6 +5,7 @@ import Link from "next/link";
 import toast from "react-hot-toast";
 import { authClient } from "@/lib/auth-client";
 import { api, uploadImage } from "@/lib/api";
+import Image from "next/image";
 
 const input = "mt-1 w-full border border-line bg-surface px-3 py-2 text-sm font-normal";
 const label = "block text-sm font-semibold";
@@ -40,7 +41,7 @@ export default function MyBooks() {
     try {
       if (cover.size > 0) changes.image = await uploadImage(cover);
       await api(`/books/${editing._id}`, "PATCH", changes);
-      // copies-এর নতুন হিসাব server থেকে আনা হচ্ছে
+
       const updated = await api(`/books/${editing._id}`, "GET");
       setBooks(books.map((b) => (b._id === updated._id ? updated : b)));
       setEditing(null);
@@ -81,7 +82,7 @@ export default function MyBooks() {
       <div className="space-y-3">
         {books.map((book) => (
           <div key={book._id} className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-4 sm:flex-row sm:items-center">
-            <img src={book.image} alt={book.title} className="h-20 w-15 object-cover" />
+            <Image width={400} height={600} src={book.image} alt={book.title} className="h-20 w-15 object-cover" />
             <div className="flex-1">
               <h3 className="font-heading font-semibold">{book.title}</h3>
               <p className="text-sm text-muted">{book.author} · {book.category} · {book.availableCopies} available</p>

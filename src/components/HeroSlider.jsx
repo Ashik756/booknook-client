@@ -41,7 +41,7 @@ export default function HeroSlider() {
                 </span>
                 <span className="text-[13px] text-muted">Brookside Neighbourhood Library</span>
               </div>
-              <h2 className="max-w-md font-heading text-3xl font-semibold md:text-[40px] md:leading-[48px]">
+              <h2 className="max-w-md font-heading text-3xl font-semibold md:text-[40px] md:leading-12">
                 {slide.title}
               </h2>
               <p className="text-muted">{slide.text}</p>
@@ -49,7 +49,7 @@ export default function HeroSlider() {
                 Browse Books
               </Link>
             </div>
-            <div className="relative aspect-[4/3] overflow-hidden rounded-xl lg:col-span-5">
+            <div className="relative aspect-4/3 overflow-hidden rounded-xl lg:col-span-5">
               <Image src="/banner.jpg" alt="Library books with a due-date slip" fill loading="eager"
                 sizes="(min-width: 1024px) 460px, 100vw" className="object-cover" />
             </div>

@@ -8,6 +8,7 @@ import toast from "react-hot-toast";
 import { FiMenu, FiX, FiMoon, FiSun } from "react-icons/fi";
 import { authClient } from "@/lib/auth-client";
 import Logo from "./Logo";
+import Image from "next/image";
 
 export default function Navbar() {
   const [open, setOpen] = useState(false);
@@ -29,10 +30,10 @@ export default function Navbar() {
     { href: "/books", label: "All Books" },
     ...(user
       ? [
-          { href: "/add-book", label: "Add Book" },
-          { href: "/my-books", label: "My Books" },
-          { href: "/my-borrows", label: "My Borrows" },
-        ]
+        { href: "/add-book", label: "Add Book" },
+        { href: "/my-books", label: "My Books" },
+        { href: "/my-borrows", label: "My Borrows" },
+      ]
       : []),
   ];
 
@@ -41,9 +42,8 @@ export default function Navbar() {
       key={href}
       href={href}
       onClick={() => setOpen(false)}
-      className={`w-fit border-b-2 pb-1 text-sm ${
-        pathname === href ? "border-marigold font-semibold" : "border-transparent"
-      }`}
+      className={`w-fit border-b-2 pb-1 text-sm ${pathname === href ? "border-marigold font-semibold" : "border-transparent"
+        }`}
     >
       {label}
     </Link>
@@ -67,7 +67,7 @@ export default function Navbar() {
           {user ? (
             <details className="relative">
               <summary className="grid h-9 w-9 cursor-pointer list-none place-items-center overflow-hidden rounded-full bg-marigold font-semibold text-navy">
-                {user.image ? <img src={user.image} alt={user.name} className="h-full w-full object-cover" /> : user.name[0]}
+                {user.image ? <Image width={50} height={50} src={user.image} alt={user.name} className="h-full w-full object-cover" /> : user.name[0]}
               </summary>
               <div className="absolute right-0 z-20 mt-2 flex w-48 flex-col gap-2 border border-line bg-surface p-3 text-sm shadow-lg">
                 <p className="font-semibold">{user.name}</p>
