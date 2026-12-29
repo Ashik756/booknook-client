@@ -2,7 +2,7 @@ import { authClient } from "./auth-client";
 
 export async function api(path, method, body) {
   const headers = { "Content-Type": "application/json" };
-  if (method !== "GET" || path.startsWith("/borrows")) {
+  if (method !== "GET" || path.startsWith("/borrows") || path.startsWith("/books/")) {
     const { data } = await authClient.token();
     if (data?.token) headers.authorization = `Bearer ${data.token}`;
   }
